@@ -2,7 +2,6 @@
 command line args, env vars
 ------------------
 
-   ![image_alt](https://github.com/varun1kapil/Cpp/blob/ccf5d30955206310aca5ee8fece06055c0e5e139/assets/MemoryManagement.png)
    ![imahe_alt](../assets/MemoryManagement.png)
 	1. Stack - has max size limit
 	2. Heap size can grow unlimited
