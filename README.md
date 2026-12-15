@@ -1,4 +1,4 @@
 # Cpp
-Everything sepcifc about c++
+Everything specific about c++
 
 Include interviews
