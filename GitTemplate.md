@@ -33,6 +33,7 @@ Short summary paragraph explaining what the feature does, which C++ standard int
 Option 2 : Short explanation paragraph that wraps neatly to the left of the diagram.
 
 <br clear="right"/>
+
 ## Code Example
 
 ```cpp
