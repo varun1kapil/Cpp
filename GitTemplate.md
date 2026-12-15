@@ -21,7 +21,7 @@ Short summary paragraph explaining what the feature does, which C++ standard int
 
 ## Diagram
 
-![Topic diagram](./assets/topic-diagram.png)
+![Topic diagram](./assets/MemoryManagement.png)
 
 ## Code Example
 
