@@ -20,9 +20,19 @@ Short summary paragraph explaining what the feature does, which C++ standard int
 | `prvalue` | No | Yes | Literal `42` or temporary |
 
 ## Diagram
+### Option 1
+<p align="center">
+  <img src="./assets/MemoryManagement.png" alt="Topic diagram" width="500">
+  <br>
+  <em>Figure 1: Stack vs. heap layout</em>
+</p>
 
-![Topic diagram](./assets/MemoryManagement.png)
 
+<img align="right" src="./assets/MemoryManagement.png" alt="Topic diagram" width="350">
+
+Option 2 : Short explanation paragraph that wraps neatly to the left of the diagram.
+
+<br clear="right"/>
 ## Code Example
 
 ```cpp
