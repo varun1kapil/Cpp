@@ -52,7 +52,6 @@ public:
         }
         return *this;
     }
-    
 	
 	~myDynamicInt() {
 	    cout << "~Destructor called" << endl;
@@ -110,6 +109,11 @@ int main()
 	i5.getAddress();
 	std::cout << " Pointer i4.Int => "; 
 	i4.getAddress();
+
+	myDynamicInt i10{100};
+	//myDynamicInt i11 { std::move_if_no_except(i10) }; // C++20
+	/* This gauarantees move only when move op is exception safe, i.e. move const has keyword `noexcept` at end
+	Otherwise, it falls back to copy constructor */
 	
 	return 0;
 }
