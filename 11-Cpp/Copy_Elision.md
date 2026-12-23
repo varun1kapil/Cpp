@@ -145,6 +145,69 @@ Because here compiler doesnt know when 'a' was created and where it would be ret
 | `Guarantee` | Often guaranteed in modern C++ (C++17+) | Not always guaranteed |
 | `Performance Impact` | Improves performance by removing copies | Improves performance by removing copies |
 
+## Questions
+<details>
+<summary>
+Q1. Which branch allows guaranteed elision? Which allows only NRVO?
+
+```
+X make(bool flag) {
+    if (flag)
+        return X{};
+    else {
+        X a;
+        return a;
+    }
+}
+```
+
+</summary>
+Ans: 
+return X{} → guaranteed elision
+
+return a → NRVO only, not guaranteed
+</details>
+
+<details>
+<summary>
+Q2. Does this elide?
+
+```
+X make() {
+    X a;
+    X b;
+    return a ? b : a;
+}
+```
+</summary>
+Ans) No.
+NRVO requires returning one specific named variable, not a conditional expression.
+</details>
+
+<details>
+<summary>
+Q3. Does this compile? What happens?
+
+```
+struct X {
+    X() {}
+    X(const X&) = delete;
+    X(X&&) { std::cout << "move\n"; }
+};
+
+X make() {
+    return X{};
+}
+
+int main() {
+    X x = make();
+}
+```
+</summary>
+Ans) Yes, it compiles.
+Guaranteed elision means no copy/move is needed, so the deleted copy constructor is irrelevant.
+</details>
+
 ## References
 
 1. [Copy Elision in C++](https://www.geeksforgeeks.org/cpp/copy-elision-in-cpp/)
