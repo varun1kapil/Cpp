@@ -45,7 +45,7 @@ Here elision happens. It is an optional optimization, which can be turned off us
 Otherwise extra `Copy Constructor` is called. Which is a expensive operation in itself. In scenarions when an arg is passed or value of class type is returned
 
 ## And how does it avoids extra copy ?
-> Creates the value in place where it is to be returned, in callee's stack.
+> Creates the value in place where it is to be returned, in caller's stack.
 
 It is done in two ways actually.
 1. NRVO (Named Return Value Optimisation)
