@@ -117,12 +117,23 @@ Because here compiler doesnt know when 'a' was created and where it would be ret
  ```
  4. For complex return.
 
+## Important Points
 
 > `IMPORTANT` For not guaranteed RVO (e.g. NRVO) Copy or move is sufficient & needed.
 
 > For guaranteed RVO (e.g. NRVO) NO Copy or move is required
 
-> Downside of this optimisation is, with elision copy/move would still happen which we may have explicitely deleted in our class. 
+> Non‑mandatory elision:
+- Compiler might need to copy/move.
+- Copy/move constructors must exist.
+- If deleted → compile error.
+
+> Mandatory elision (C++17):
+- Compiler is required to construct directly in the destination.
+- Copy/move constructors are not needed.
+- They may be deleted without error.
+
+> Downside of this optimisation is, with elision copy/move would still be possible (actually elided) which we may have explicitely deleted in our class. 
 
 ## Table of comparison
 | Feature | RVO | NRVO |
