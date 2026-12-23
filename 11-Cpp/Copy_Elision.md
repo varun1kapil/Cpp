@@ -1,6 +1,6 @@
 ---
 topic: Copy Elision
-standard: C++11
+standard: C++11, C++14, C++17
 tags: [cpp, copying, move-semantics, interview]
 ---
 
